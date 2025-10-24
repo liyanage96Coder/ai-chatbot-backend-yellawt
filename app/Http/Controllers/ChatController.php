@@ -26,7 +26,7 @@ class ChatController extends Controller
                 'Authorization' => 'Bearer ' . env('GROQ_AI'),
                 'Content-Type' => 'application/json',
             ])->post('https://api.groq.com/openai/v1/chat/completions', [
-                'model' => 'llama3-70b-8192',
+                'model' => 'groq/compound',
                 'messages' => [
                     ['role' => 'system', 'content' => 'Answer only from the provided info.'],
                     ['role' => 'user', 'content' => "Context:\n$context\n\nQuestion: {$request->question}"],
